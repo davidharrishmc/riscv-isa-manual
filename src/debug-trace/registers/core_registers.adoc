@@ -157,8 +157,8 @@ instead asserts the critical-error signal to the platform.#
 asserting the critical-error signal to the platform.# [#norm:dcsr_cetrig_cause]#Upon such
 entry into Debug Mode, the cause field is set to 7, and the
 extcause field is set to 0, indicating a critical error
-triggered the Debug Mode entry.#  This cause has the highest
-priority among all reasons for entering Debug Mode. [#norm:dcsr_cetrig_resume]#Resuming
+triggered the Debug Mode entry.#  [#norm:dcsr_cetrig_cause_priority]#This cause has the highest
+priority among all reasons for entering Debug Mode.# [#norm:dcsr_cetrig_resume]#Resuming
 from Debug Mode following an entry from the critical error state
 returns the hart to the critical error state.#
 
@@ -285,8 +285,8 @@ a|
 leaving Debug Mode, `time` will reflect the latest
 value of `mtime` again.#
 
-[#norm:dcsr_stoptime_mtime_stop]#While all harts have {dcsr-stoptime}=1 and are in Debug Mode,
-`mtime` is allowed to stop incrementing.#
+While all harts have {dcsr-stoptime}=1 and are in Debug Mode,
+`mtime` is allowed to stop incrementing.
 
 [#norm:dcsr_stoptime_maybe_rdonly]#An implementation may hardwire this bit to 0 or 1.#
 a|[#norm:dcsr_stoptime_acc]#*WARL*#
